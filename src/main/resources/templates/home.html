@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+    <!-- Enlace al CSS dentro de /static/css -->
+    <link th:href="@{/css/home.css}" rel="stylesheet">
+    <link th:href="@{https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css}" rel="stylesheet">
+</head>
+<body>
+<section>
+    <div class="bottom-container">
+        <div class="inicio">
+            <i class="ri-logout-box-line"></i>
+            <a th:href="@{/logout}">Cerrar Sesion</a>
+        </div>
+    </div>
+    <h1>Bienvenido estimado Usuario</h1>
+    <div class="container">
+        <!-- Enlaces Thymeleaf -->
+        <a th:href="@{/registrar}" class="button">Registrar Vehículo</a>
+        <a th:href="@{/visualizar}" class="button">Ver Vehículos Parqueados</a>
+    </div>
+</section>
+</body>
+</html>

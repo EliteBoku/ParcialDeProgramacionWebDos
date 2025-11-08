@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Vehículo</title>
+    <link th:href="@{/css/registrar.css}" rel="stylesheet">
+    <link th:href="@{https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css}" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="bottom-container">
+            <div class="inicio">
+                <i class="ri-arrow-left-line"></i>
+                <a th:href="@{/}">Volver al Inicio</a>
+            </div>
+        </div>
+
+        <div class="form-box" id="register-form">
+            <form th:action="@{/registrar}" method="post" th:object="${vehiculo}">
+                <h2>Registrar Vehículo</h2>
+
+                <input type="text" th:field="*{placa}" placeholder="Placa del vehículo" id="placaVehiculo" required>
+                <div th:if="${#fields.hasErrors('placa')}" class="error">
+                    <p th:errors="*{placa}"></p>
+                </div>
+                <label for="horaEntrada">Hora de Entrada</label>
+                <input type="datetime-local" th:field="*{horaEntrada}" placeholder="Hora de entrada" id="horaEntrada"required>
+                <labe for="horaSalida">Hora de Salida:</labe>
+                <input type="datetime-local" th:field="*{horaSalida}" placeholder="Hora de salida" id="horaSalida" disabled>
+                <input type="text" th:field="*{ubicacion}" placeholder="Ubicación" id="ubicacion" required>
+
+                <div class="form__input">
+                    <label for="list__vehicle">Tipo de Vehículo</label>
+                    <select th:field="*{tipoVehiculoId.id}" id="list__vehicle" required>
+                        <option th:each="tipo : ${tiposVehiculo}"
+                                th:value="${tipo.id}"
+                                th:text="${tipo.nombre}">
+                        </option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('tipoVehiculoId')}" class="error">
+                        <p th:errors="*{tipoVehiculoId}"></p>
+                    </div>
+                </div>
+
+                <button type="submit">Registrar</button>
+            </form>
+        </div>
+    </div>
+    <script th:src="@{/js/registrar.js}" type="text/javascript"></script>
+</body>
+</html>

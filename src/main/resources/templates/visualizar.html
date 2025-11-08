@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Visualizar Vehículos</title>
+	<link rel="stylesheet" th:href="@{/css/visualizar.css}">
+	<link th:href="@{/css/footer.css}" rel="stylesheet">
+	<link th:href="@{https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css}" rel="stylesheet">
+</head>
+<body>
+<div class="container-navbar">
+	<h1>Vehículos Parqueados</h1>
+	<div class="bottom-container">
+		<div class="inicio">
+			<i class="ri-arrow-left-line"></i>
+			<a th:href="@{/}">Volver al Inicio</a>
+		</div>
+	</div>
+</div>
+<!-- Mensaje si la lista está vacía -->
+<div th:if="${vehiculos == null or #lists.isEmpty(vehiculos)}">
+	<p>No hay vehículos registrados.</p>
+</div>
+
+<table th:if="${vehiculos != null and !#lists.isEmpty(vehiculos)}">
+	<thead>
+	<tr>
+		<th>Placa</th>
+		<th>Tipo de Vehiculo</th>
+		<th>Hora de Entrada</th>
+		<th>Hora de Salida</th>
+		<th>Ubicación</th>
+		<th>Acciones</th>
+	</tr>
+	</thead>
+	<tbody>
+	<tr th:each="vehiculo : ${vehiculos}">
+		<td th:text="${vehiculo.placa}"></td>
+		<td th:text="${vehiculo.tipoVehiculoId.nombre}"></td>
+		<td th:text="${vehiculo.horaEntrada != null ? #temporals.format(vehiculo.horaEntrada, 'dd/MM/yyyy HH:mm') : '-'}"></td>
+		<td th:text="${vehiculo.horaSalida  != null ? #temporals.format(vehiculo.horaSalida,  'dd/MM/yyyy HH:mm') : '-'}"></td>
+		<td th:text="${vehiculo.ubicacion}"></td>
+		<td class="buttons">
+			<a th:href="@{/editar/{id}(id=${vehiculo.id})}" class="editar">Editar</a>
+			<a th:href="@{/eliminar/{id}(id=${vehiculo.id})}" onclick="return confirmarEliminacion()" class="eliminar">Eliminar</a>
+			<a th:href="@{/editarUbicaion/{id}(id=${vehiculo.id})}" class="editar">Editar Ubicacion</a>
+			<a th:href="@{/registrarSalida/{id}(id=${vehiculo.id})}" class="editar registrarSalida"> Registrar Salida </a>
+		</td>
+	</tr>
+	</tbody>
+</table>
+
+<script th:src="@{/js/validaciones.js}" type="text/javascript"></script>
+</body>
+</html>

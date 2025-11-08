@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Ubicacion</title>
+    <link th:href="@{/css/registrar.css}" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+  <div class="form-box" id="register-form">
+    <form th:action="@{/editarUbicacion/{id}(id=${vehiculo.id})}" method="post" th:object="${vehiculo}">
+      <h2>Actualizar Ubicacion del Vehículo</h2>
+      <input type="hidden" th:field="*{id}"/>
+      <input type="hidden" th:field="*{placa}" placeholder="Placa del vehículo" required>
+      <input type="hidden" id="horaEntrada" name="horaEntrada"
+             th:value="${vehiculo.horaEntrada != null ? #temporals.format(vehiculo.horaEntrada,'yyyy-MM-dd''T''HH:mm') : ''}" required/>
+      <input type="hidden" th:field="*{horaSalida}" placeholder="Hora de salida" id="horaSalida" >
+      <input type="text" th:field="*{ubicacion}" placeholder="Ubicación" id="ubicacion" style="margin-bottom: 2px !important;" >
+      <div th:if="${#fields.hasErrors('ubicacion')}" class="error" >
+        <p th:errors="*{ubicacion}"></p>
+      </div>
+      <input type="hidden" th:field="*{tipoVehiculoId.id}">
+      <button type="submit" class="enviar">Actualizar</button>
+    </form>
+  </div>
+</div>
+<script th:src="@{/js/editarUbicacion.js}" type="text/javascript"></script>
+</body>
+</html>

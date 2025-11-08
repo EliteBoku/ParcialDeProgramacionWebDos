@@ -1,0 +1,16 @@
+body{
+    background: linear-gradient(to right, #e2e2e2, #c9d6ff);
+}
+.datos{
+    margin-bottom: 3rem;
+}
+a{
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ddd;
+    cursor: pointer;
+    background-color: #3d69e3;
+    padding: 15px 13px;
+}
+

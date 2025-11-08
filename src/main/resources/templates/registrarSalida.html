@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Salida</title>
+    <link th:href="@{/css/registrar.css}" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="form-box" id="register-form">
+            <form th:action="@{/registrarSalida/{id}(id=${vehiculo.id})}" method="post" th:object="${vehiculo}" >
+                <h2>Regsitrar salida del vehiculo</h2>
+                <input type="hidden" th:field="*{id}"/>
+                <input type="hidden" th:field="*{placa}" placeholder="Placa del vehículo" required>
+                <input type="hidden" id="horaEntrada" name="horaEntrada"
+                       th:value="${vehiculo.horaEntrada != null ? #temporals.format(vehiculo.horaEntrada,'yyyy-MM-dd''T''HH:mm') : ''}" required/>
+                <label for="horaSalida">Hora de Salida:</label>
+                <input type="datetime-local" th:field="*{horaSalida}" placeholder="Hora de salida" id="horaSalida" style="margin-bottom: 5px;" >
+                <div th:if="${#fields.hasErrors('horaSalida')}" class="error" >
+                    <p th:errors="*{horaSalida}"></p>
+                </div>
+                <input type="hidden" th:field="*{ubicacion}" placeholder="Ubicación" >
+                <input type="hidden" th:field="*{tipoVehiculoId.id}">
+                <button type="submit">Registrar salida</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

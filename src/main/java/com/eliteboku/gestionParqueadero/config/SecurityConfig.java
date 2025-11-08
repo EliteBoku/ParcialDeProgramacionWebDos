@@ -1,0 +1,75 @@
+package com.eliteboku.gestionParqueadero.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+
+import com.eliteboku.gestionParqueadero.service.impl.UsuarioDetailsServiceImpl;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    public UserDetailsService userDetailsService() {
+        return new UsuarioDetailsServiceImpl(); // clase personalizada
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public DaoAuthenticationProvider authenticationProvider(UserDetailsService userDetailsService,
+                                                            PasswordEncoder passwordEncoder) {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+        provider.setUserDetailsService(userDetailsService);
+        provider.setPasswordEncoder(passwordEncoder);
+        return provider;
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
+        return authConfig.getAuthenticationManager();
+    }
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/login", "/css/**", "/errores/**").permitAll()
+                        .requestMatchers("/").hasAnyRole("ADMIN", "CLIENTE", "ACOMODADOR")
+                        .requestMatchers("/visualizar").hasAnyRole("ADMIN", "CLIENTE", "ACOMODADOR")
+                        .requestMatchers("/registrar").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET,"/editarUbicaion/*").hasAnyRole("ADMIN", "ACOMODADOR")
+                        .requestMatchers(HttpMethod.POST,"/editarUbicaion/*").hasAnyRole("ADMIN", "ACOMODADOR")
+                        .anyRequest().hasRole("ADMIN")
+                )
+                .formLogin(login -> login
+                        .loginPage("/login")
+                        .defaultSuccessUrl("/", true)
+                        .permitAll()
+                )
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/login?logout")
+                        .permitAll()
+                )
+                .exceptionHandling(ex -> ex
+                                .accessDeniedPage("/errores/403")
+                )
+                .csrf(csrf -> csrf.disable());
+
+        return http.build();
+    }
+}

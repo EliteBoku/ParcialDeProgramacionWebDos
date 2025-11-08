@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title> Modificar Auto</title>
+    <link th:href="@{/css/registrar.css}" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="form-box" id="register-form">
+            <form th:action="@{/editar/{id}(id=${vehiculo.id})}" method="post" th:object="${vehiculo}">
+                <h2>Actualizar Vehículo</h2>
+                <input type="hidden" th:field="*{id}" />
+                <input type="text" th:field="*{placa}" placeholder="Placa del vehículo" id="placaVehiculo" required>
+                <div th:if="${#fields.hasErrors('placa')}" class="error">
+                    <p th:errors="*{placa}"></p>
+                </div>
+                <label for="horaEntrada">Hora de Entrada</label>
+                <input type="datetime-local" id="horaEntrada" name="horaEntrada"
+                       th:value="${vehiculo.horaEntrada != null ? #temporals.format(vehiculo.horaEntrada,'yyyy-MM-dd''T''HH:mm') : ''}" required/>
+
+                <labe for="horaSalida">Hora de Salida:</labe>
+                <input type="datetime-local" th:field="*{horaSalida}" placeholder="Hora de salida" id="horaSalida" disabled>
+                <input type="text" th:field="*{ubicacion}" placeholder="Ubicación" id="ubicacion" required>
+
+                <div class="form__input">
+                    <label for="list__vehicle">Tipo de Vehículo</label>
+                    <select th:field="*{tipoVehiculoId.id}" id="list__vehicle" required>
+                        <option th:each="tipo : ${tiposVehiculo}"
+                                th:value="${tipo.id}"
+                                th:text="${tipo.nombre}">
+                        </option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('tipoVehiculoId')}" class="error">
+                        <p th:errors="*{tipoVehiculoId}"></p>
+                    </div>
+                </div>
+
+                <button type="submit">Actualizar</button>
+            </form>
+        </div>
+    </div>
+    <script th:src = "@{/js/registrar.js}"></script>
+</body>
+</html>
